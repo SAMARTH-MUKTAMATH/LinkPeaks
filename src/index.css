@@ -2,129 +2,165 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Clean Black & White Design System */
-
 @layer base {
-  :root {
-    --background: 0 0% 8%;
-    --foreground: 0 0% 98%;
-
-    --card: 0 0% 12%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 0 0% 12%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 8%;
-
-    --secondary: 0 0% 16%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 0 0% 16%;
-    --muted-foreground: 0 0% 65%;
-
-    --accent: 0 0% 20%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 20%;
-    --input: 0 0% 16%;
-    --ring: 0 0% 98%;
-
-    --radius: 0.75rem;
-
-    /* Clean Design Tokens */
-    --clean-black: 0 0% 8%;
-    --clean-dark: 0 0% 12%;
-    --clean-darker: 0 0% 4%;
-    --clean-white: 0 0% 98%;
-    
-    /* Gradients */
-    --gradient-main: linear-gradient(180deg, hsl(var(--clean-darker)), hsl(var(--clean-black)));
-    --gradient-card: linear-gradient(135deg, hsl(var(--clean-dark) / 0.6), hsl(var(--clean-black) / 0.8));
-    
-    /* Shadows & Effects */
-    --shadow-card: 0 8px 32px hsl(var(--clean-darker) / 0.8);
-    
-    /* Animation Transitions */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    /* Already optimized for dark mode */
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-
   body {
-    @apply bg-background text-foreground overflow-x-hidden;
-    background: var(--gradient-main);
-    min-height: 100vh;
+    @apply bg-cobalt font-sans text-white antialiased;
   }
-  
-  html {
-    scroll-behavior: smooth;
+
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a:focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-cobalt;
+  }
+
+  ::selection {
+    @apply bg-button text-ink;
   }
 }
 
 @layer components {
-  /* Glass card effects */
-  .glass-card {
-    background: var(--gradient-card);
-    backdrop-filter: blur(20px);
-    border: 1px solid hsl(var(--border) / 0.3);
-    box-shadow: var(--shadow-card);
-  }
-  
-  /* Text reveal animation */
-  .text-reveal {
-    background: linear-gradient(90deg, hsl(var(--clean-white)), hsl(var(--clean-white) / 0.8));
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-size: 200% auto;
-    animation: shimmer 3s ease-in-out infinite;
-  }
-  
-  @keyframes shimmer {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
-  
-  /* Smooth hover transitions */
-  .hover-lift {
-    transition: var(--transition-smooth);
-  }
-  
-  .hover-lift:hover {
-    transform: translateY(-2px);
+  .halftone {
+    background-image: radial-gradient(theme("colors.cobalt.dot") 24%, transparent 26%);
+    background-size: 14px 14px;
   }
 
-  /* 3D perspective for animations */
-  .perspective-1000 {
-    perspective: 1000px;
+  /* Uneven corners so the balloon looks drawn, not boxed. */
+  .balloon {
+    border-radius: 46px 38px 52px 42px / 40px 48px 42px 50px;
+  }
+}
+
+@layer components {
+  /* The speaker is sized from the free space, and the balloon tail always reaches the mouth. */
+  .stage {
+    container-type: size;
+  }
+
+  .speaker,
+  .tail {
+    --w: min(54cqw, 95cqh);
+  }
+
+  .speaker {
+    width: var(--w);
+  }
+
+  .tail {
+    top: -6px;
+    right: calc(var(--w) * 0.72);
+    width: calc(var(--w) * 0.26);
+    height: calc(100cqh - var(--w) * 0.61 + 6px);
+  }
+
+  @media (min-width: 1024px) {
+    .speaker {
+      --w: min(105cqw, 90cqh);
+    }
+  }
+}
+
+/* Intro: a typing bubble grows into the headline, then the rest of the page arrives (2.7s). */
+@media (prefers-reduced-motion: no-preference) {
+  .balloon {
+    --center: translate(0, calc(50svh - 50% - 12px));
+    animation: bubble 1800ms backwards;
+  }
+
+  .dots {
+    animation: dots 1350ms backwards;
+  }
+
+  .dots i {
+    animation: bounce 420ms 280ms ease-in-out 2;
+  }
+
+  .dots i:nth-child(2) {
+    animation-delay: 400ms;
+  }
+
+  .dots i:nth-child(3) {
+    animation-delay: 520ms;
+  }
+
+  .word {
+    animation: word 320ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .speaker {
+    animation: rise 600ms 1600ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .tail {
+    transform-origin: top;
+    animation: tail 220ms 1950ms ease-out backwards;
+  }
+
+  .panel {
+    animation: rise 600ms 1600ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .signature {
+    animation: sign 600ms 2100ms ease-in-out backwards;
+  }
+
+  @media (min-width: 1024px) {
+    .balloon {
+      --center: translate(calc(46vw - 50%), 10svh);
+    }
+  }
+}
+
+@keyframes bubble {
+  0% {
+    transform: var(--center) scale(0);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  16%,
+  70% {
+    transform: var(--center) scale(0.42);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.15, 1);
+  }
+}
+
+@keyframes dots {
+  0%,
+  92% {
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  40% {
+    transform: translateY(-55%);
+  }
+}
+
+@keyframes word {
+  from {
+    opacity: 0;
+    transform: translateY(0.25em) scale(0.9);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100svh);
+  }
+}
+
+@keyframes tail {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes sign {
+  from {
+    clip-path: inset(-20% 105% -20% -5%);
+  }
+  to {
+    clip-path: inset(-20% -5% -20% -5%);
   }
 }
