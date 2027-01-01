@@ -3,6 +3,7 @@ import defaultTheme from "tailwindcss/defaultTheme";
 
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {

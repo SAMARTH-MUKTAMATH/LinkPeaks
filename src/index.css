@@ -105,6 +105,35 @@
     animation: sign 600ms 2100ms ease-in-out backwards;
   }
 
+  /* Icons wave one after another by themselves, so phones get motion too. */
+  .icon {
+    animation: wave 5s calc(3s + var(--i) * 120ms) ease-in-out 3;
+  }
+
+  .live {
+    animation: pulse 2s 3s ease-out 4;
+  }
+
+  .icon-link:is(:hover, :focus-visible) {
+    .wiggle {
+      transform-box: view-box;
+      transform-origin: center;
+      animation: wiggle 500ms ease-in-out;
+    }
+
+    .draw {
+      animation: draw 500ms ease-out;
+    }
+
+    .lift {
+      animation: lift 450ms ease-in-out;
+    }
+
+    .fly {
+      animation: fly 500ms;
+    }
+  }
+
   @media (min-width: 1024px) {
     .balloon {
       --center: translate(calc(46vw - 50%), 10svh);
@@ -162,5 +191,62 @@
   }
   to {
     clip-path: inset(-20% -5% -20% -5%);
+  }
+}
+
+@keyframes wave {
+  5% {
+    transform: translateY(-5px) rotate(-6deg);
+  }
+  10%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 0 0 theme("colors.white / 60%");
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 4px theme("colors.white / 0%");
+  }
+}
+
+@keyframes wiggle {
+  33% {
+    transform: scale(1.1) rotate(-10deg);
+  }
+  66% {
+    transform: scale(1.1) rotate(10deg);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes lift {
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes fly {
+  49% {
+    transform: translate(24px, -24px);
+    opacity: 0;
+  }
+  50% {
+    transform: translate(-24px, 24px);
+    opacity: 0;
   }
 }
